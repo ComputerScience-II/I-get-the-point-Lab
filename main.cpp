@@ -9,7 +9,7 @@ class Point {
     private:
 
         double x;
-        
+
         double y;
 
     public:
@@ -44,12 +44,82 @@ class Point {
             return Point((x + other.x) / 2, (y + other.y) / 2);
         }
 
-        friend ostream& operator<<(ostream& out, const Point& point) {
+        
 
-            out << "(" << point.x << ", " << point.y << ")";
-            return out;
+        Point& operator++() {
+
+            x++;
+
+            return *this;
+        }
+
+        Point operator++(int) {
+
+            Point temp = *this;
+
+            y++;
+
+            return temp;
+        }
+
+        Point& operator--() {
+
+            x--;
+
+            return *this;
+        }
+
+        Point operator--(int) {
+
+            Point temp = *this;
+
+            y--;
+
+            return temp;
+        }
+
+        double operator[](int index) const {
+
+            if (index == 0) {
+
+
+                return x;
+
+            } 
+
+            else if (index == 1) {
+                
+                return y;
+
+            }
+
+            else {
+                
+                throw out_of_range("Index out of range");
+
+            }
 
         }
+
+        friend istream& operator>>(istream& a, Point& p) {
+
+            a >> p.x >> p.y;
+            
+            return a;
+
+        }
+
+        friend ostream& operator<<(ostream& a, const Point& p) {
+
+            a << "(" << p.x << ", " << p.y << ")";
+
+            return a;
+
+        }
+
+        
+
+
 
 };
 
@@ -81,11 +151,44 @@ void testCases(){
 
     cout << "Code works" << endl;
 
+    Point c(1.0, 1.0);
+
+    ++c;
+
+    assert(c.getX() == 2.0);
+
+    c++;
+
+    assert(c.getY() == 2.0);
+
+    --c;
+
+    assert(c.getX() == 1.0);
+
+    c--;
+
+    assert(c.getY() == 1.0);
+
+    assert(c[0] == 1.0);
+
+    assert(c[1] == 1.0);
+
+    cout << "Operators work" << endl;
+
 }
 int main() {
 
     testCases();
 
+    Point a(0.0, 0.0);
+
+    cout << "Enter your preferred coordinates for this point: ";
+    
+    cin >> a;
+
+    cout << "The point you entered is: " << a << endl;
+
+    
     return 0;
 }
 
